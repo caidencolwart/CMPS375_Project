@@ -1,0 +1,8 @@
+{
+  "idf.currentSetup": "C:/Espressif/frameworks/esp-idf-v4.4.7/",
+  "C_Cpp.default.compilerPath": "c:\\Users\\caide\\f450_motor_test\\main\\main.c",
+  "C_Cpp.errorSquiggles": "disabled",
+  "idf.flashType": "JTAG",
+  "idf.monitorPort": "COM3",
+  "idf.portWin": "COM3"
+}

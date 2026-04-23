@@ -1,0 +1,19 @@
+dependencies:
+  espressif/cmake_utilities:
+    component_hash: 05165f30922b422b4b90c08845e6d449329b97370fbd06309803d8cb539d79e3
+    source:
+      type: service
+    version: 1.1.1
+  espressif/esp-now:
+    component_hash: 217f4e2c1672bcc71e5890fb3659528bbce5f1a8a995b1668fec9374acbd0f45
+    source:
+      type: service
+    version: 2.5.3
+  idf:
+    component_hash: null
+    source:
+      type: idf
+    version: 4.4.7
+manifest_hash: 24539fcc548870ef3419601cfb981c557cb2d3f3a6f391d1b9c9a6d1f55170d2
+target: esp32
+version: 1.0.0
