@@ -4,47 +4,75 @@
 #include <stdint.h>
 #include <stdbool.h>
 
-/**
- * @brief CRSF receiver channel data
- */
-typedef struct {
-    uint16_t channels[16];  // 16 RC channels (1000-2000us)
-    uint8_t frame_count;
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+// =====================================================
+// CHANNEL INDEXES
+// =====================================================
+#define CRSF_CH_ROLL      0
+#define CRSF_CH_PITCH     1
+#define CRSF_CH_THROTTLE  2
+#define CRSF_CH_YAW       3
+#define CRSF_CH_ARM       4
+
+// =====================================================
+// RECEIVER DATA
+// channels[] values are PWM-style microseconds:
+// 1000 = low
+// 1500 = center
+// 2000 = high
+// =====================================================
+typedef struct
+{
+    uint16_t channels[16];
+    uint32_t frame_count;
     bool signal_lost;
+
 } crsf_data_t;
 
-/**
- * @brief Initialize CRSF radio receiver
- * - UART1: RX on GPIO26, TX on GPIO25
- * - Baud: 420000
- * - Parses Extended Header Mode (CRSF protocol v3)
- */
+// =====================================================
+// INIT
+// UART1
+// RX = GPIO26
+// TX = GPIO25
+// BAUD = 420000
+// =====================================================
 void crsf_radio_radio(void);
 
-/**
- * @brief Get current CRSF receiver data
- * @return Pointer to CRSF data structure
- */
+// =====================================================
+// GET RAW DATA
+// =====================================================
 const crsf_data_t *crsf_get_data(void);
 
-/**
- * @brief Get normalized stick value (channel 0-3)
- * @param channel Channel index (0=roll, 1=pitch, 2=throttle, 3=yaw)
- * @return Normalized value -1.0 to 1.0
- */
+// =====================================================
+// GET STICK INPUT
+// channels 0..3 only
+//
+// Roll / Pitch / Yaw:
+//   -1.0 to +1.0
+//
+// Throttle:
+//   0.0 to 1.0
+// =====================================================
 float crsf_get_stick(uint8_t channel);
 
-/**
- * @brief Get switch position (channel 4-15)
- * @param channel Switch channel index (4-15)
- * @return Switch position (1000-2000us)
- */
+// =====================================================
+// GET AUX SWITCH CHANNEL
+// =====================================================
 uint16_t crsf_get_switch(uint8_t channel);
 
-/**
- * @brief Check if receiver has valid signal
- * @return true if signal is active, false if lost
- */
+// =====================================================
+// ARM STATUS
+// true when:
+//  - signal valid
+//  - CH5 > 1500
+// =====================================================
 bool crsf_is_armed(void);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif // CRSF_RADIO_H

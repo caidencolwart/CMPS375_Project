@@ -8,6 +8,14 @@
 static const char *TAG = "MOTOR";
 
 // =====================================================
+// PWM SETTINGS
+// =====================================================
+#define ESC_FREQ_HZ     50
+#define ESC_PERIOD_US   20000.0f
+#define ESC_RESOLUTION  LEDC_TIMER_14_BIT
+#define ESC_MAX_DUTY    16383.0f
+
+// =====================================================
 // CURRENT OUTPUTS
 // =====================================================
 static uint16_t current_speeds[4] =
@@ -19,12 +27,23 @@ static uint16_t current_speeds[4] =
 };
 
 // =====================================================
-// PWM SETTINGS
+// CHANNEL MAP
 // =====================================================
-#define ESC_FREQ_HZ     50
-#define ESC_PERIOD_US   20000.0f
-#define ESC_RESOLUTION  LEDC_TIMER_14_BIT
-#define ESC_MAX_DUTY    16383.0f
+static const ledc_channel_t motor_channels[4] =
+{
+    LEDC_CHANNEL_0,   // M1
+    LEDC_CHANNEL_1,   // M2
+    LEDC_CHANNEL_2,   // M3
+    LEDC_CHANNEL_3    // M4
+};
+
+static const int motor_pins[4] =
+{
+    MOTOR_1_PIN,
+    MOTOR_2_PIN,
+    MOTOR_3_PIN,
+    MOTOR_4_PIN
+};
 
 // =====================================================
 // MICROSECONDS -> DUTY
@@ -35,11 +54,21 @@ static uint32_t us_to_duty(uint16_t us)
 }
 
 // =====================================================
+// CLAMP
+// =====================================================
+static inline uint16_t clamp_us(uint16_t us)
+{
+    if (us < MIN_THROTTLE_US) return MIN_THROTTLE_US;
+    if (us > MAX_THROTTLE_US) return MAX_THROTTLE_US;
+    return us;
+}
+
+// =====================================================
 // INIT
 // =====================================================
 void motor_control_setup(void)
 {
-    ESP_LOGI(TAG, "Init motor outputs");
+    ESP_LOGI(TAG, "Initializing motor outputs");
 
     ledc_timer_config_t timer_cfg =
     {
@@ -52,29 +81,13 @@ void motor_control_setup(void)
 
     ledc_timer_config(&timer_cfg);
 
-    const int pins[4] =
-    {
-        MOTOR_1_PIN,
-        MOTOR_2_PIN,
-        MOTOR_3_PIN,
-        MOTOR_4_PIN
-    };
-
-    const ledc_channel_t channels[4] =
-    {
-        LEDC_CHANNEL_0,
-        LEDC_CHANNEL_1,
-        LEDC_CHANNEL_2,
-        LEDC_CHANNEL_3
-    };
-
     for (int i = 0; i < 4; i++)
     {
         ledc_channel_config_t ch_cfg =
         {
-            .gpio_num   = pins[i],
+            .gpio_num   = motor_pins[i],
             .speed_mode = LEDC_LOW_SPEED_MODE,
-            .channel    = channels[i],
+            .channel    = motor_channels[i],
             .intr_type  = LEDC_INTR_DISABLE,
             .timer_sel  = LEDC_TIMER_0,
             .duty       = us_to_duty(MIN_THROTTLE_US),
@@ -88,7 +101,7 @@ void motor_control_setup(void)
 }
 
 // =====================================================
-// ARM ESC
+// ARM ESCS
 // =====================================================
 void motor_control_arm_escs(void)
 {
@@ -103,17 +116,7 @@ void motor_control_arm_escs(void)
 
     vTaskDelay(pdMS_TO_TICKS(3000));
 
-    ESP_LOGI(TAG, "ESC armed");
-}
-
-// =====================================================
-// CLAMP
-// =====================================================
-static inline uint16_t clamp_us(uint16_t us)
-{
-    if (us < MIN_THROTTLE_US) return MIN_THROTTLE_US;
-    if (us > MAX_THROTTLE_US) return MAX_THROTTLE_US;
-    return us;
+    ESP_LOGI(TAG, "ESC arming complete");
 }
 
 // =====================================================
@@ -125,48 +128,37 @@ void motor_control_set_speeds(
     uint16_t m3_us,
     uint16_t m4_us)
 {
-    uint16_t speeds[4];
+    uint16_t values[4];
 
-    speeds[0] = clamp_us(m1_us);
-    speeds[1] = clamp_us(m2_us);
-    speeds[2] = clamp_us(m3_us);
-    speeds[3] = clamp_us(m4_us);
-
-    const ledc_channel_t channels[4] =
-    {
-        LEDC_CHANNEL_0,
-        LEDC_CHANNEL_1,
-        LEDC_CHANNEL_2,
-        LEDC_CHANNEL_3
-    };
+    values[0] = clamp_us(m1_us);
+    values[1] = clamp_us(m2_us);
+    values[2] = clamp_us(m3_us);
+    values[3] = clamp_us(m4_us);
 
     for (int i = 0; i < 4; i++)
     {
-        current_speeds[i] = speeds[i];
-
-        uint32_t duty = us_to_duty(speeds[i]);
+        current_speeds[i] = values[i];
 
         ledc_set_duty(
             LEDC_LOW_SPEED_MODE,
-            channels[i],
-            duty
+            motor_channels[i],
+            us_to_duty(values[i])
         );
 
         ledc_update_duty(
             LEDC_LOW_SPEED_MODE,
-            channels[i]
+            motor_channels[i]
         );
     }
 }
 
 // =====================================================
-// GET MOTOR OUTPUT
-// index 0..3
+// READ OUTPUT
 // =====================================================
 uint16_t motor_control_get_speed(uint8_t motor_index)
 {
-    if (motor_index < 4)
-        return current_speeds[motor_index];
+    if (motor_index >= 4)
+        return MIN_THROTTLE_US;
 
-    return MIN_THROTTLE_US;
+    return current_speeds[motor_index];
 }

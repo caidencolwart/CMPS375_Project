@@ -842,6 +842,13 @@ C:/Users/caide/f450_motor_test/build/esp-idf/us_sensors/CMakeFiles/list_install_
 C:/Users/caide/f450_motor_test/build/esp-idf/us_sensors/CMakeFiles/install.dir
 C:/Users/caide/f450_motor_test/build/esp-idf/us_sensors/CMakeFiles/install/local.dir
 C:/Users/caide/f450_motor_test/build/esp-idf/us_sensors/CMakeFiles/install/strip.dir
+C:/Users/caide/f450_motor_test/build/esp-idf/stabilizer/CMakeFiles/__idf_stabilizer.dir
+C:/Users/caide/f450_motor_test/build/esp-idf/stabilizer/CMakeFiles/edit_cache.dir
+C:/Users/caide/f450_motor_test/build/esp-idf/stabilizer/CMakeFiles/rebuild_cache.dir
+C:/Users/caide/f450_motor_test/build/esp-idf/stabilizer/CMakeFiles/list_install_components.dir
+C:/Users/caide/f450_motor_test/build/esp-idf/stabilizer/CMakeFiles/install.dir
+C:/Users/caide/f450_motor_test/build/esp-idf/stabilizer/CMakeFiles/install/local.dir
+C:/Users/caide/f450_motor_test/build/esp-idf/stabilizer/CMakeFiles/install/strip.dir
 C:/Users/caide/f450_motor_test/build/esp-idf/control_loop/CMakeFiles/__idf_control_loop.dir
 C:/Users/caide/f450_motor_test/build/esp-idf/control_loop/CMakeFiles/edit_cache.dir
 C:/Users/caide/f450_motor_test/build/esp-idf/control_loop/CMakeFiles/rebuild_cache.dir

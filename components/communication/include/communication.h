@@ -10,7 +10,7 @@ extern "C" {
 
 // =====================================================
 // ESP32 SPI SLAVE PINS (VSPI / SPI3)
-// Change if rewired
+// Change these if rewired
 // =====================================================
 #define SPI_MOSI_PIN 23
 #define SPI_MISO_PIN 19
@@ -18,27 +18,37 @@ extern "C" {
 #define SPI_CS_PIN   5
 
 // =====================================================
-// COMMAND FROM PI (3-axis control only)
+// PI COMMAND DATA
+// Pi sends STRING over SPI:
+//
+// "roll pitch yaw"
+//
+// Example:
+// "5.5 -2.0 0.8"
+//
+// Parsed and stored here.
 // =====================================================
-typedef struct __attribute__((packed))
+typedef struct
 {
-    uint8_t start_byte;   // must be 0xAA
+    uint8_t start_byte;   // always set to 0xAA internally
 
     float roll;
     float pitch;
     float yaw;
 
-    uint8_t checksum;
+    uint8_t checksum;     // unused in string mode
+
 } pi_command_t;
 
 // =====================================================
-// START SPI COMMUNICATION TASK
+// INIT SPI COMMUNICATION
 // =====================================================
 void communication_init(void);
 
 // =====================================================
-// GET LATEST VALID PI COMMAND
-// Returns true if packet available
+// GET MOST RECENT COMMAND
+//
+// Returns true if valid command available
 // =====================================================
 bool communication_get_latest_cmd(pi_command_t *cmd_out);
 
@@ -46,4 +56,4 @@ bool communication_get_latest_cmd(pi_command_t *cmd_out);
 }
 #endif
 
-#endif
+#endif // COMMUNICATION_H

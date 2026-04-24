@@ -92,6 +92,7 @@ $<TARGET_FILE:__idf_bme280>
 $<TARGET_FILE:__idf_crazyflie>
 $<TARGET_FILE:__idf_mpu9250>
 $<TARGET_FILE:__idf_us_sensors>
+$<TARGET_FILE:__idf_stabilizer>
 $<TARGET_FILE:__idf_control_loop>
 $<TARGET_FILE:__idf_main>
 $<TARGET_FILE:__idf_buzzer>

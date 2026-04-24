@@ -92,6 +92,7 @@ C:/Users/caide/f450_motor_test/build/esp-idf/bme280/libbme280.a
 C:/Users/caide/f450_motor_test/build/esp-idf/crazyflie/libcrazyflie.a
 C:/Users/caide/f450_motor_test/build/esp-idf/mpu9250/libmpu9250.a
 C:/Users/caide/f450_motor_test/build/esp-idf/us_sensors/libus_sensors.a
+C:/Users/caide/f450_motor_test/build/esp-idf/stabilizer/libstabilizer.a
 C:/Users/caide/f450_motor_test/build/esp-idf/control_loop/libcontrol_loop.a
 C:/Users/caide/f450_motor_test/build/esp-idf/main/libmain.a
 C:/Users/caide/f450_motor_test/build/esp-idf/buzzer/libbuzzer.a
